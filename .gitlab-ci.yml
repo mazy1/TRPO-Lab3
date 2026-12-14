@@ -1,0 +1,23 @@
+image: mcr.microsoft.com/dotnet/sdk:10.0
+
+stages:
+  - test
+  - publish
+
+nunit:
+  stage: test
+  script:
+    - dotnet test TRPO-Lab3.sln -c Release --logger 'trx;LogFileName=tests.trx' --results-directory TestResults
+  artifacts:
+    when: always
+    paths:
+      - TestResults/
+
+publish_win:
+  stage: publish
+  script:
+    - dotnet publish TRPO-Lab3.ConsoleApp -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o artifacts/win-x64
+  artifacts:
+    name: TRPO-Lab3-win-x64
+    paths:
+      - artifacts/win-x64/TRPO-Lab3.ConsoleApp.exe
