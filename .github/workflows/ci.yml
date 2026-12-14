@@ -37,3 +37,18 @@ jobs:
           name: TRPO-Lab3-win-x64
           path: artifacts/win-x64/TRPO-Lab3.ConsoleApp.exe
           if-no-files-found: error
+
+  publish_wpf:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet publish TRPO-Lab3.WpfApp -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -o artifacts/wpf-win-x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TRPO-Lab4-WPF-win-x64
+          path: artifacts/wpf-win-x64/TRPO-Lab3.WpfApp.exe
+          if-no-files-found: error
