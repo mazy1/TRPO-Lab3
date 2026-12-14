@@ -7,7 +7,7 @@ stages:
 nunit:
   stage: test
   script:
-    - dotnet test TRPO-Lab3.sln -c Release --logger 'trx;LogFileName=tests.trx' --results-directory TestResults
+    - dotnet test TRPO-Lab3.Tests -c Release --logger 'trx;LogFileName=tests.trx' --results-directory TestResults
   artifacts:
     when: always
     paths:
