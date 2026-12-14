@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <Using Include="NUnit.Framework" />
+    <ProjectReference Include="../TRPO-Lab3.Lib/TRPO-Lab3.Lib.csproj" />
   </ItemGroup>
 
 </Project>
