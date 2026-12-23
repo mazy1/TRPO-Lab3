@@ -1,0 +1,76 @@
+@model PolygonViewModel
+@using System.Globalization
+@{
+    int vertices = Math.Min(Model.PreviewSides ?? 0, 120);
+    string outline = string.Join(", ", Enumerable.Range(0, vertices).Select(index =>
+    {
+        double angle = 2 * Math.PI * index / vertices - Math.PI / 2;
+        return FormattableString.Invariant($"{50 + 49 * Math.Cos(angle):0.###}% {50 + 49 * Math.Sin(angle):0.###}%");
+    }));
+    string diagramLabel = Model.PreviewSides is int sides
+        ? $"Правильный многоугольник, число сторон: {sides}"
+        : "Контур появится после ввода допустимого числа сторон";
+}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Площадь правильного многоугольника</title>
+    <link rel="stylesheet" href="~/site.css" asp-append-version="true" />
+</head>
+<body>
+    <main>
+        <header class="intro">
+            <p class="course">Лабораторная работа № 5 · Вариант 6</p>
+            <h1>Площадь правильного многоугольника</h1>
+        </header>
+        <div class="workspace">
+            <section class="card">
+                <h2>Параметры</h2>
+                <form asp-controller="Polygon" asp-action="Index" method="post">
+                    <label asp-for="Sides">Число сторон <var>n</var></label>
+                    <input asp-for="Sides" inputmode="numeric" spellcheck="false"
+                           aria-describedby="sides-error" />
+                    <span id="sides-error" class="field-error" asp-validation-for="Sides"></span>
+
+                    <label asp-for="SideLength">Длина стороны <var>a</var></label>
+                    <input asp-for="SideLength" inputmode="decimal" spellcheck="false"
+                           aria-describedby="length-error" />
+                    <span id="length-error" class="field-error" asp-validation-for="SideLength"></span>
+
+                    <button type="submit">Рассчитать площадь</button>
+                </form>
+
+                <div class="result" aria-live="polite">
+                    <span class="result-label">Площадь, кв. ед.</span>
+                    <output>@(Model.Area ?? "—")</output>
+                    @if (Model.Area is null)
+                    {
+                        <span class="result-note">@(ViewData.ModelState.IsValid ? "Введите параметры и выполните расчёт." : "Проверьте значения в полях.")</span>
+                    }
+                </div>
+            </section>
+            <section class="card figure">
+                <h2>Схема фигуры</h2>
+                <div class="diagram" role="img" aria-label="@diagramLabel">
+                    <div class="circle"></div>
+                    @if (vertices >= 3)
+                    {
+                        <div class="polygon" style="--outline: polygon(@outline)"></div>
+                    }
+                </div>
+                @if (Model.PreviewSides > 120)
+                {
+                    <p class="approximation">Схема приближённая. Расчёт использует введённое число сторон.</p>
+                }
+                <div class="formula">
+                    <span>Формула площади</span>
+                    <p><var>S</var> = <var>n</var> × <var>a</var>² / (4 × tan(π/<var>n</var>))</p>
+                    <small>Угол π/<var>n</var> задан в радианах.</small>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

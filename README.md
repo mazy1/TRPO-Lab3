@@ -19,3 +19,13 @@ dotnet run --project TRPO-Lab3.ConsoleApp
 `RegularPolygon.Area` из проекта `TRPO-Lab3.Lib`.
 
 Автономное приложение доступно в **Actions → Test and publish → Artifacts → TRPO-Lab4-WPF-win-x64**.
+
+## ЛР № 5. ASP.NET Core MVC
+
+```powershell
+dotnet run --project TRPO-Lab3.MvcApp -- --urls http://127.0.0.1:5185
+```
+
+Форма доступна на [127.0.0.1:5185](http://127.0.0.1:5185). Браузер отправляет параметры
+в контроллер. Сервер проверяет ввод и рассчитывает площадь через
+`RegularPolygon.Area`. Для квадрата со стороной 2,5 результат равен 6,25.

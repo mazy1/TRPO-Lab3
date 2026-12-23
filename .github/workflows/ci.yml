@@ -17,6 +17,7 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - run: dotnet test TRPO-Lab3.Tests -c Release --logger "trx;LogFileName=tests.trx" --results-directory TestResults
+      - run: dotnet build TRPO-Lab3.MvcApp -c Release
       - uses: actions/upload-artifact@v4
         if: always()
         with:

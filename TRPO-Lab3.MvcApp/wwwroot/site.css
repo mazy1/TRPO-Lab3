@@ -1,0 +1,78 @@
+:root {
+    color: #233039;
+    background: #eaf1ed;
+    font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1030px; margin: auto; padding: 46px 24px; }
+.intro { margin-bottom: 27px; }
+.course { margin: 0 0 8px; color: #365d4d; font-weight: 650; }
+h1 { margin: 0; font-size: clamp(29px, 4vw, 42px); line-height: 1.14; letter-spacing: -.035em; }
+h2 { margin: 0 0 17px; font-size: 22px; }
+
+.workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.card {
+    min-width: 0;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid #cbd9d0;
+    border-radius: 12px;
+}
+label { display: block; margin-bottom: 5px; font-weight: 650; }
+input, button { font: inherit; }
+input {
+    display: block;
+    width: 100%;
+    min-height: 43px;
+    padding: 8px 11px;
+    border: 1px solid #879d91;
+    border-radius: 6px;
+    color: inherit;
+}
+input:focus-visible, button:focus-visible { outline: 3px solid #236648; outline-offset: 3px; }
+.input-validation-error { border-color: #9e2737; background: #fff4f4; }
+.field-error { display: block; min-height: 23px; margin: 4px 0 9px; color: #8c2431; font-size: .88rem; }
+button {
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: #195440;
+    color: #fff;
+    font-weight: 650;
+    cursor: pointer;
+}
+button:hover { background: #124431; }
+
+.result, .formula { background: #eaf3ed; border-radius: 8px; padding: 13px 15px; }
+.result { margin-top: 21px; min-height: 96px; }
+.result-label, .formula > span { display: block; font-size: .92rem; font-weight: 650; }
+output { display: block; color: #184d38; font-size: 29px; font-weight: 700; overflow-wrap: anywhere; }
+.result-note, .formula small, .approximation { font-size: .87rem; color: #435b50; }
+
+.figure { display: flex; flex-direction: column; }
+.diagram {
+    width: min(100%, 248px);
+    aspect-ratio: 1;
+    position: relative;
+    margin: 0 auto 15px;
+}
+.circle { position: absolute; inset: 3px; border: 1px dashed #829e91; border-radius: 50%; }
+.polygon { position: absolute; inset: 3px; background: #2d795c; clip-path: var(--outline); }
+.polygon::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    background: #acd7bc;
+    clip-path: var(--outline);
+}
+.approximation { margin: 0 0 9px; }
+.formula { margin-top: auto; }
+.formula p { margin: 2px 0; font-size: 1.14rem; }
+
+@media (max-width: 650px) {
+    main { padding: 24px 14px; }
+    .workspace { grid-template-columns: 1fr; }
+    .card { padding: 19px; }
+}
